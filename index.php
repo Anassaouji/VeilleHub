@@ -6,10 +6,16 @@ $presentations = $pdo->query('SELECT count(*) from presentations')->fetchColumn(
 $note_Moyenne = $pdo->query('SELECT round(avg(note),2) from presentations')->fetchColumn();
 $notes_parSujet = $pdo->query('SELECT sujets.titre,round(avg(presentations.note),2) as note_moyene 
 from presentations inner join sujets on sujets.id = presentations.sujet_id
-group by sujets.titre')->fetchAll();
-$top3_aprennats = $pdo->query('SELECT apprenants.nom, presentations.note
-from apprenants inner join presentations on apprenants.id = presentations.apprenant_id
-order by presentations.note desc limit 3')->fetchAll();
+group by sujets.id,sujets.titre')->fetchAll();
+$top3_aprennats = $pdo->query('SELECT apprenants.nom,
+       ROUND(AVG(presentations.note), 2) AS note
+        FROM apprenants
+        INNER JOIN presentations
+        ON apprenants.id = presentations.apprenant_id
+        WHERE presentations.note IS NOT NULL
+        GROUP BY apprenants.id, apprenants.nom
+        ORDER BY note DESC
+        LIMIT 3')->fetchAll();
 $presentation_par_categorie = $pdo->query('SELECT sujets.categorie,count(presentations.sujet_id) as nbr
 from sujets inner join presentations on sujets.id = presentations.sujet_id
 group by sujets.categorie ')->fetchAll();
@@ -37,12 +43,12 @@ group by apprenants.nom
 <!-- Barre de navigation -->
 <header class="topbar">
     <div class="topbar-inner">
-        <a class="brand" href="index.html">Veille<span>Hub</span></a>
+        <a class="brand" href="index.php">Veille<span>Hub</span></a>
         <nav class="nav">
-            <a href="index.html">Statistiques</a>
-            <a href="sujets/index.html">Sujets</a>
-            <a href="apprenants/index.html">Apprenants</a>
-            <a href="presentations/index.html">Présentations</a>
+            <a href="index.php">Statistiques</a>
+            <a href="sujets/index.php">Sujets</a>
+            <a href="apprenants/index.php">Apprenants</a>
+            <a href="presentations/index.php">Présentations</a>
         </nav>
     </div>
 </header>

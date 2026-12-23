@@ -39,12 +39,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id'])) {
 <!-- Barre de navigation -->
 <header class="topbar">
     <div class="topbar-inner">
-        <a class="brand" href="../index.html">Veille<span>Hub</span></a>
+        <a class="brand" href="../index.php">Veille<span>Hub</span></a>
         <nav class="nav">
-            <a href="../index.html">Statistiques</a>
-            <a href="../sujets/index.html">Sujets</a>
-            <a href="../apprenants/index.html">Apprenants</a>
-            <a href="../presentations/index.html">Présentations</a>
+            <a href="../index.php">Statistiques</a>
+            <a href="../sujets/index.php">Sujets</a>
+            <a href="../apprenants/index.php">Apprenants</a>
+            <a href="../presentations/index.php">Présentations</a>
         </nav>
     </div>
 </header>
@@ -61,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id'])) {
 
 <?php if (isset($_GET['success']) && $_GET['success'] === '1'): ?>
     <!-- Message de succès -->
-    <div class="alert alert-success">Le sujet a bien été enregistré.</div>
+    <div class="alert alert-success">Le sujet a bien été supprimé.</div>
 <?php elseif (isset($_GET['error']) && $_GET['error'] === '1'): ?>
     <!-- Message d'erreur -->
     <div class="alert alert-error">Ce sujet a déjà été présenté : il ne peut pas être supprimé.</div>

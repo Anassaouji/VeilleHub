@@ -55,12 +55,12 @@
 <!-- Barre de navigation -->
 <header class="topbar">
     <div class="topbar-inner">
-        <a class="brand" href="../index.html">Veille<span>Hub</span></a>
+        <a class="brand" href="../index.php">Veille<span>Hub</span></a>
         <nav class="nav">
-            <a href="../index.html">Statistiques</a>
-            <a href="../sujets/index.html">Sujets</a>
-            <a href="../apprenants/index.html">Apprenants</a>
-            <a href="../presentations/index.html">Présentations</a>
+            <a href="../index.php">Statistiques</a>
+            <a href="../sujets/index.php">Sujets</a>
+            <a href="../apprenants/index.php">Apprenants</a>
+            <a href="../presentations/index.php">Présentations</a>
         </nav>
     </div>
 </header>
@@ -71,7 +71,7 @@
         <h1>Modifier un sujet</h1>
         <p class="subtitle">Mettre à jour les informations du sujet.</p>
     </div>
-    <a class="btn btn-light" href="../sujets/index.html">← Retour à la liste</a>
+    <a class="btn btn-light" href="../sujets/index.php">← Retour à la liste</a>
 </div>
 <?php if(!empty($erreurs)): ?>
 <!-- Message d'erreur -->
@@ -134,7 +134,7 @@
 
         <div class="form-actions">
             <button class="btn" type="submit">Enregistrer les modifications</button>
-            <a class="btn btn-light" href="../sujets/index.html">Annuler</a>
+            <a class="btn btn-light" href="../sujets/index.php">Annuler</a>
         </div>
     </form>
 </section>

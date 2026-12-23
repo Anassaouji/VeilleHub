@@ -10,7 +10,7 @@ try{
     );
 }
 catch (PDOException $e) {
-    die('Connexion impossible : ' . $e->getMessage());
+    die('Impossible de se connecter à la base de données');
 }
 
  ?>
