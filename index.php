@@ -16,8 +16,8 @@ $top3_aprennats = $pdo->query('SELECT apprenants.nom,
         GROUP BY apprenants.id, apprenants.nom
         ORDER BY note DESC
         LIMIT 3')->fetchAll();
-$presentation_par_categorie = $pdo->query('SELECT sujets.categorie,count(presentations.sujet_id) as nbr
-from sujets inner join presentations on sujets.id = presentations.sujet_id
+$presentation_par_categorie = $pdo->query('SELECT sujets.categorie,count(presentations.id) as nbr
+from sujets left join presentations on sujets.id = presentations.sujet_id
 group by sujets.categorie ')->fetchAll();
 
 $sujet_jamais_presenter = $pdo->query('SELECT sujets.titre,sujets.difficulte
@@ -28,7 +28,7 @@ $apprenants_sans_presentation = $pdo->query('SELECT apprenants.nom, count(presen
 from apprenants left join presentations
 on apprenants.id = presentations.apprenant_id
 where presentations.apprenant_id is null
-group by apprenants.nom 
+group by apprenants.id,apprenants.nom 
  ')->fetchAll();
 ?>
 <!DOCTYPE html>
