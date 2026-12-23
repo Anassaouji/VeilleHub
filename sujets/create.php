@@ -72,7 +72,7 @@
     <form class="form" method="post" action="create.php" novalidate>
         <div>
             <label for="titre">Titre</label>
-            <input type="text" id="titre" name="titre" value="" placeholder="Ex. Docker pour les débutants">
+            <input type="text" id="titre" name="titre" value="<?= htmlspecialchars($titre ?? '') ?>" placeholder="Ex. Docker pour les débutants">
         </div>
 
         <div class="form-row">

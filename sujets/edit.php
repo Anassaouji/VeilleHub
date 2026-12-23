@@ -1,6 +1,10 @@
 <?php
     require_once '../config/database.php';
     $erreurs=[];
+    if ($_SERVER['REQUEST_METHOD'] === 'GET' && !isset($_GET['id'])) {
+        header('Location: index.php');
+        exit;
+    }
     if($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET['id'])){
         $id = (int) $_GET['id'] ?? $_POST['id'] ?? 0;
         $sujet = $pdo->query("SELECT * FROM sujets WHERE id = $id")->fetch();
