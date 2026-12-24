@@ -1,3 +1,35 @@
+<?php 
+require_once '../config/database.php';
+$erreurs=[];
+if ($_SERVER["REQUEST_METHOD"] === "POST"){
+    $nom = trim($_POST["nom"] ?? '');
+    $prenom = trim($_POST["prenom"] ?? '');
+    $email = trim($_POST["email"] ?? '');
+    $classe = trim($_POST["classe"] ?? '');
+    $checkEmail = $pdo->prepare('SELECT email from apprenants where email = :email');
+    $checkEmail->execute(["email"=> $email]);
+    if($checkEmail->rowCount() > 0) $erreurs[] = "L'email est deja definit";
+    if($nom === '' ) $erreurs[] = "Le nom est Obligatoire";
+    if($prenom === '' ) $erreurs[] = "Le Prenom est Obligatoire";
+    if($email === '') $erreurs[] = "L'email est Obligatoire";
+    if(empty($erreurs)){
+        $toInsert = $pdo->prepare("INSERT into apprenants(nom,prenom,email,classe)
+        values(:nom ,:prenom ,:email ,:classe)");
+        $aprenant = $toInsert->execute(["nom"=>$nom,"prenom"=>$prenom,"email"=>$email,"classe"=>$classe]);
+        var_dump($aprenant);
+        if($aprenant){
+            header('Location: index.php?succes=20');
+            exit;
+        }
+        else{
+            header('Location: index.php?error=20');
+            exit;
+        }
+    }
+
+
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -29,36 +61,41 @@
     <a class="btn btn-light" href="../apprenants/index.php">← Retour à la liste</a>
 </div>
 
+<?php if(!empty($erreurs)): ?>
 <!-- Message d'erreur -->
-<div class="alert alert-error">
-    Merci de corriger les erreurs suivantes :
-    <ul>
-        <li>L'adresse email n'est pas valide.</li>
-    </ul>
-</div>
+    <div class="alert alert-error">
+        Merci de corriger les erreurs suivantes :
+        <ul>
+            <?php foreach($erreurs as $e): ?>
+            <li><?= $e ?></li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+<?php endif; ?>
+
 
 <!-- Formulaire -->
 <section class="card">
-    <form class="form" method="post" action="" novalidate>
+    <form class="form" method="post" action="create.php" novalidate>
         <div class="form-row">
             <div>
                 <label for="nom">Nom</label>
-                <input type="text" id="nom" name="nom" value="">
+                <input type="text" id="nom" name="nom" value="<?= ($nom) ?? "" ?>">
             </div>
             <div>
                 <label for="prenom">Prénom</label>
-                <input type="text" id="prenom" name="prenom" value="">
+                <input type="text" id="prenom" name="prenom" value="<?= ($prenom) ?? "" ?>">
             </div>
         </div>
 
         <div>
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="" placeholder="prenom.nom@example.com">
+            <input type="email" id="email" name="email" value="<?= ($email) ?? "" ?>" placeholder="prenom.nom@example.com">
         </div>
 
         <div>
             <label for="classe">Classe <span class="hint">(A1 par défaut)</span></label>
-            <input type="text" id="classe" name="classe" value="A1">
+            <input type="text" id="classe" name="classe" value="<?= ($classe) ?? "A1" ?>">
         </div>
 
         <div class="form-actions">

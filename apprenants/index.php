@@ -1,3 +1,24 @@
+<?php
+    require_once '../config/database.php';
+    $apprenants = $pdo->query('SELECT * from apprenants')->fetchAll();
+
+    try{
+        if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id'])){
+        $id = (int) $_POST['id'];
+        $delete_aprenant = $pdo->prepare("DELETE FROM apprenants where id = :id");
+        $stmt = $delete_aprenant->execute(["id" => $id]);
+        $deleted_rows = $delete_aprenant->rowCount();
+        if ($deleted_rows > 0) {
+            header('Location: index.php?success=1');
+        } else {
+            header('Location: index.php?error=1');
+        }
+    }
+    }
+    catch(PDOException $e){
+        header('Location: index.php?error=1');
+    }
+ ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -29,8 +50,31 @@
     <a class="btn" href="../apprenants/create.php">+ Ajouter un apprenant</a>
 </div>
 
-<!-- Message de succès -->
-<div class="alert alert-success">L'apprenant a bien été enregistré.</div>
+<!-- ajout -->
+<?php if(isset($_GET["succes"]) && $_GET["succes"] === "20"):?>
+    <div class="alert alert-success">L'apprenant a été bien Ajouter.</div>
+<?php endif; ?>
+<?php if(isset($_GET["error"]) && $_GET["error"] === "20"):?>
+    <div class="alert alert-error">Aucune Apprenant Ajouter.</div>
+<?php endif; ?>
+
+<!-- modification -->
+<?php if(isset($_GET['success']) && $_GET['success'] === '10'): ?>
+    <!-- Message de succès de modfication -->
+    <div class="alert alert-success">L'apprenant a été bien Modifier.</div>
+<?php endif; ?>
+<?php if(isset($_GET['error']) && $_GET['error'] === '10'): ?>
+    <!-- Message de succès de modfication -->
+    <div class="alert alert-error">Aucune apprenant a été Modifier.</div>
+<?php endif; ?>
+
+<?php if(isset($_GET['success']) && $_GET['success'] === '1'): ?>
+    <!-- Message de succès -->
+    <div class="alert alert-success">L'apprenant a  été bien Supprimer.</div>
+<?php elseif(isset($_GET['error']) && $_GET['error'] === '1'): ?>
+    <!-- Message de succès -->
+    <div class="alert alert-error">Aucune apprenant a été Supprimer.</div>
+<?php endif;?>
 
 <!-- Tableau des apprenants -->
 <section class="card table-wrap">
@@ -45,32 +89,21 @@
             </tr>
         </thead>
         <tbody>
+            <?php foreach($apprenants as $aprenant): ?>
             <tr>
-                <td>Idrissi</td>
-                <td>Salma</td>
-                <td>salma.idrissi@example.com</td>
-                <td><span class="badge">A1</span></td>
+                <td><?= htmlspecialchars($aprenant["nom"]) ?></td>
+                <td><?= htmlspecialchars($aprenant["prenom"]) ?></td>
+                <td><?= htmlspecialchars($aprenant["email"]) ?></td>
+                <td><span class="badge"><?= htmlspecialchars($aprenant["classe"]) ?></span></td>
                 <td class="actions">
-                    <a class="btn btn-light btn-sm" href="../apprenants/edit.php?id=1">Modifier</a>
-                    <form method="post" action="#">
-                        <input type="hidden" name="id" value="1">
+                    <a class="btn btn-light btn-sm" href="../apprenants/edit.php?id=<?= $aprenant["id"] ?>">Modifier</a>
+                    <form method="post" action="index.php">
+                        <input type="hidden" name="id" value="<?= $aprenant["id"] ?>">
                         <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
                     </form>
                 </td>
             </tr>
-            <tr>
-                <td>Amrani</td>
-                <td>Yassine</td>
-                <td>yassine.amrani@example.com</td>
-                <td><span class="badge">A1</span></td>
-                <td class="actions">
-                    <a class="btn btn-light btn-sm" href="../apprenants/edit.php?id=2">Modifier</a>
-                    <form method="post" action="#">
-                        <input type="hidden" name="id" value="2">
-                        <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
-                    </form>
-                </td>
-            </tr>
+            <?php endforeach; ?>
         </tbody>
     </table>
 </section>

@@ -56,13 +56,13 @@
 
 <?php if(!empty($erreurs)): ?>
         <div class="alert alert-error">
-        Merci de corriger les erreurs suivantes :
+            Merci de corriger les erreurs suivantes :
             <ul>
-            <?php foreach($erreurs as $err): ?>
-            <li><?= $err?></li>
-            <?php endforeach; ?>
-        </ul>
-    </div>
+                <?php foreach($erreurs as $err): ?>
+                <li><?= $err?></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
 <?php endif; ?>
 
 
