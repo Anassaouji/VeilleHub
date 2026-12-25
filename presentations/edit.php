@@ -106,7 +106,7 @@
 
         <div>
             <label>Date</label>
-            <div class="readonly">22/12/2026</div>
+            <div class="readonly"><?= $presentation["date_presentation"] ?></div>
         </div>
 
         <div>
