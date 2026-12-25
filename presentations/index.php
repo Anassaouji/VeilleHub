@@ -2,7 +2,9 @@
 require_once '../config/database.php';
 $presentations = $pdo->query("SELECT presentations.*, apprenants.nom, sujets.titre
 from presentations inner join apprenants on apprenants.id = presentations.apprenant_id
-inner join sujets on sujets.id = presentations.sujet_id ")->fetchAll();
+inner join sujets on sujets.id = presentations.sujet_id
+ORDER BY presentations.date_presentation DESC
+")->fetchAll();
 
     try{
         if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id"])){
@@ -100,8 +102,8 @@ inner join sujets on sujets.id = presentations.sujet_id ")->fetchAll();
                 <td><?= htmlspecialchars($presentation["date_presentation"]) ?></td>
                 <td><?=htmlspecialchars($presentation["nom"])?></td>
                 <td><?= htmlspecialchars($presentation["titre"]) ?></td>
-                <td><span class="badge badge-green"><?= ($presentation["note"]) ?> / 20</span></td>
-                <td><?= ($presentation["feedback"]) ?></td>
+                <td><span class="badge badge-green"><?= ($presentation["note"]) ?? 0 ?> /20 </span></td>
+                <td><?= ($presentation["feedback"]) ?? "Aucune Feedback" ?></td>
                 <td class="actions">
                     <a class="btn btn-light btn-sm" href="../presentations/edit.php?id=<?= $presentation["id"] ?>">Noter</a>
                     <form method="post" action="index.php">

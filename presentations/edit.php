@@ -7,7 +7,14 @@
     }
     if($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["id"])){
         $id = (int) $_GET["id"];
-        $stmt = $pdo->prepare("SELECT * from presentations where id = :id ");
+        $stmt = $pdo->prepare("SELECT presentations.*, apprenants.nom,
+       apprenants.prenom, sujets.titre
+        FROM presentations
+        INNER JOIN apprenants
+        ON apprenants.id = presentations.apprenant_id
+        INNER JOIN sujets
+        ON sujets.id = presentations.sujet_id
+        WHERE presentations.id = :id");
         $stmt->execute(["id"=> $id]);
         $presentation =$stmt->fetch();
     }
@@ -89,11 +96,11 @@
         <div class="form-row">
             <div>
                 <label>Apprenant</label>
-                <div class="readonly">Yassine Amrani</div>
+                <div class="readonly"><?= $presentation["nom"] . " " . $presentation["prenom"]?></div>
             </div>
             <div>
                 <label>Sujet</label>
-                <div class="readonly">Les jointures SQL</div>
+                <div class="readonly"><?= $presentation["titre"]?></div>
             </div>
         </div>
 

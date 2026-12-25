@@ -10,13 +10,16 @@
         $deleted_rows = $delete_aprenant->rowCount();
         if ($deleted_rows > 0) {
             header('Location: index.php?success=1');
+            exit;
         } else {
             header('Location: index.php?error=1');
+            exit;
         }
     }
     }
     catch(PDOException $e){
         header('Location: index.php?error=1');
+        exit;
     }
  ?>
 <!DOCTYPE html>

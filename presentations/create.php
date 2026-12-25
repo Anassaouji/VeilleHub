@@ -20,7 +20,6 @@
             $insertInto = $pdo->prepare("INSERT INTO presentations(apprenant_id,sujet_id,date_presentation)
             values(:apprenant_id,:sujet_id,:date_presentation)");
             $stmt = $insertInto->execute(["apprenant_id" => $apprenant_id , "sujet_id" => $sujet_id , "date_presentation" => $date_presentation]);
-            var_dump($stmt);
             if($stmt){
                 header('Location: index.php?succes=12');
                 exit;

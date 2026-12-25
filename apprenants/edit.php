@@ -118,7 +118,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id"])){
 
         <div>
             <label for="classe">Classe</label>
-            <input type="text" id="classe" name="classe" value="<?= htmlspecialchars($aprenant["classe"]) ?>">
+            <input type="text" id="classe" name="classe" value="<?= htmlspecialchars($aprenant["classe"]) ?? "A1" ?>">
         </div>
 
         <div class="form-actions">
