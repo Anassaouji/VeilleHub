@@ -7,10 +7,13 @@
         $categorie = $_POST['categorie'] ?? '';
         $difficulte = (int) $_POST['difficulte'] ?? 0 ;
         $description = trim($_POST['description'] ?? '');
-        $formateur_id = (int) $_POST['formateur_id'] ?? 0 ;
+        // $formateur_id = (int) $_POST['formateur_id'] ?? 0 ;
+        $formateur_id = filter_var($_POST['formateur_id'] ?? 0, FILTER_VALIDATE_INT);
         if($titre === '') $erreurs[] = 'le titre est Obligatoire';
         if($categorie ==='') $erreurs[] = 'la Categorie est Obligatoire';
+        if(!in_array($categorie,['front', 'back', 'bdd', 'outils', 'soft_skills'])) $erreurs[] = 'doit choisir une categorie precise';
         if($difficulte === 0) $erreurs[] = 'la difficulte est Obligatoire';
+        if(!in_array($difficulte,[1,2,3])) $erreurs[] = 'la difficulte doit etre entre 1 et 3';
         if($formateur_id === 0) $erreurs[] = 'le formateur est Obligatoire';
 
         if(empty($erreurs)){

@@ -12,6 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
     if($nom === '' ) $erreurs[] = "Le nom est Obligatoire";
     if($prenom === '' ) $erreurs[] = "Le Prenom est Obligatoire";
     if($email === '') $erreurs[] = "L'email est Obligatoire";
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erreurs[] = "Le format de l'email est invalide.";
     if(empty($erreurs)){
         $toInsert = $pdo->prepare("INSERT into apprenants(nom,prenom,email,classe)
         values(:nom ,:prenom ,:email ,:classe)");
