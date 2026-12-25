@@ -29,6 +29,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id"])){
     if($email === ''){
         $errors[] = "tu doit remplir le champs Email ";
     }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Le format de l'email est invalide.";
     if($checkEmail->rowCount() > 0 ){
         $errors[] = "Email deja definit l'email doit etre unique ";
     }
