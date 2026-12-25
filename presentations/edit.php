@@ -1,14 +1,9 @@
 <?php
     require_once '../config/database.php';
     $errors = [];
-    if ($_SERVER['REQUEST_METHOD'] === 'GET' && !isset($_GET['id'])) {
-        header('Location: index.php');
-        exit;
-    }
-    if($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["id"])){
-        $id = (int) $_GET["id"];
+        $id = (int) ($_POST["id"] ?? $_GET["id"] ?? 0);
         $stmt = $pdo->prepare("SELECT presentations.*, apprenants.nom,
-       apprenants.prenom, sujets.titre
+        apprenants.prenom, sujets.titre
         FROM presentations
         INNER JOIN apprenants
         ON apprenants.id = presentations.apprenant_id
@@ -17,9 +12,13 @@
         WHERE presentations.id = :id");
         $stmt->execute(["id"=> $id]);
         $presentation =$stmt->fetch();
-    }
-    if($_SERVER['REQUEST_METHOD'] === "POST" && isset($_POST["id"])){
-        $id = (int) $_POST["id"];
+
+        if(!$presentation) {
+            header('Location: index.php');
+            exit;
+        }
+
+    if($_SERVER['REQUEST_METHOD'] === "POST"){
         $note = $_POST["note"] ?? 0;
         $feedback = $_POST["feedback"] ?? "";
 
@@ -106,7 +105,7 @@
 
         <div>
             <label>Date</label>
-            <div class="readonly"><?= $presentation["date_presentation"] ?></div>
+            <div class="readonly"><?= htmlspecialchars($presentation["date_presentation"]) ?></div>
         </div>
 
         <div>
