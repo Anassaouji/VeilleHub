@@ -43,7 +43,6 @@ if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id"])){
         nom=:nom, prenom= :prenom, email = :email, classe = :classe where id = :id");
         $updateAprenant->execute(["nom" => $nom , "prenom" => $prenom, "email" => $email , "classe"=> $classe,"id" =>$id]);
         if($updateAprenant->rowCount() >0){
-            var_dump($updateAprenant->rowCount());
             header('Location:index.php?success=10');
             exit;
         }

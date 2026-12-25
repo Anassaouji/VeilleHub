@@ -16,7 +16,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         $toInsert = $pdo->prepare("INSERT into apprenants(nom,prenom,email,classe)
         values(:nom ,:prenom ,:email ,:classe)");
         $aprenant = $toInsert->execute(["nom"=>$nom,"prenom"=>$prenom,"email"=>$email,"classe"=>$classe]);
-        var_dump($aprenant);
         if($aprenant){
             header('Location: index.php?succes=20');
             exit;

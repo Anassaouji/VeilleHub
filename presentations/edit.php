@@ -1,3 +1,43 @@
+<?php
+    require_once '../config/database.php';
+    $errors = [];
+    if ($_SERVER['REQUEST_METHOD'] === 'GET' && !isset($_GET['id'])) {
+        header('Location: index.php');
+        exit;
+    }
+    if($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["id"])){
+        $id = (int) $_GET["id"];
+        $stmt = $pdo->prepare("SELECT * from presentations where id = :id ");
+        $stmt->execute(["id"=> $id]);
+        $presentation =$stmt->fetch();
+    }
+    if($_SERVER['REQUEST_METHOD'] === "POST" && isset($_POST["id"])){
+        $id = (int) $_POST["id"];
+        $note = $_POST["note"] ?? 0;
+        $feedback = $_POST["feedback"] ?? "";
+
+        $presentation["id"] = $id;
+        $presentation["note"] = $note;
+        $presentation["feedback"] = $feedback;
+        if($note < 0 || $note > 20){
+            $errors[] = "La note doit être un nombre entre 0 et 20.";
+        }
+
+        if(empty($errors)){
+            $editAprnt = $pdo->prepare("UPDATE presentations set note = :note , feedback = :feedback where id = :id");
+            $editAprnt->execute(["note" =>$note,"feedback" => $feedback,"id" => $id]);
+            if($editAprnt->rowCount() > 0){
+                header("Location: index.php?succes=40");
+                exit;
+            }
+            else{
+                header("Location: index.php?info=no_change");
+                exit;
+            }
+        }
+
+    }
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -29,18 +69,22 @@
     <a class="btn btn-light" href="../presentations/index.php">← Retour à la liste</a>
 </div>
 
+<?php if(!empty($errors)): ?>
 <!-- Message d'erreur -->
 <div class="alert alert-error">
     Merci de corriger les erreurs suivantes :
     <ul>
-        <li>La note doit être un nombre entre 0 et 20.</li>
+        <?php foreach($errors as $e): ?>
+        <li><?= $e ?></li>
+        <?php endforeach; ?>
     </ul>
 </div>
+<?php endif; ?>
 
 <!-- Formulaire -->
 <section class="card">
-    <form class="form" method="post" action="" novalidate>
-        <input type="hidden" name="id" value="2">
+    <form class="form" method="post" action="edit.php" novalidate>
+        <input type="hidden" name="id" value="<?= $presentation["id"] ?>">
 
         <div class="form-row">
             <div>
@@ -60,12 +104,14 @@
 
         <div>
             <label for="note">Note <span class="hint">(sur 20)</span></label>
-            <input type="number" id="note" name="note" value="" min="0" max="20" step="0.5" placeholder="Ex. 15.5">
+            <input type="number" id="note" name="note" value="<?= $presentation["note"] ?>" min="0" max="20" step="0.5" placeholder="Ex. 15.5">
         </div>
 
         <div>
             <label for="feedback">Feedback</label>
-            <textarea id="feedback" name="feedback" placeholder="Points forts, points à améliorer…"></textarea>
+            <textarea id="feedback" name="feedback" placeholder="Points forts, points à améliorer…">
+                <?= ($presentation["feedback"]) ?? "" ?>
+            </textarea>
         </div>
 
         <div class="form-actions">

@@ -1,3 +1,33 @@
+<?php
+require_once '../config/database.php';
+$presentations = $pdo->query("SELECT presentations.*, apprenants.nom, sujets.titre
+from presentations inner join apprenants on apprenants.id = presentations.apprenant_id
+inner join sujets on sujets.id = presentations.sujet_id ")->fetchAll();
+
+    try{
+        if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id"])){
+        $id = (int) $_POST["id"];
+        $isValid = $pdo->prepare("DELETE from presentations where id = :id");
+        $isValid->execute(["id" => $id]);
+        if($isValid->rowCount() > 0){
+            header("Location: index.php?succes=30");
+            exit;
+        }
+        else{
+            header("Location: index.php?error=31");
+            exit;
+        }
+    }
+    }
+    catch (PDOException $e) {
+        if (($e->errorInfo[1] ?? null) == 1451) {
+            header('Location: index.php?error=30');
+        } else {
+            header('Location: index.php?error=30');
+        }
+        exit;
+    }
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -29,8 +59,27 @@
     <a class="btn" href="../presentations/create.php">+ Planifier une présentation</a>
 </div>
 
+<?php if(isset($_GET["error"]) && $_GET["error"] === "31"): ?>
+    <div class="alert alert-error">Aucune Presentation Supprime .</div>
+<?php elseif(isset($_GET["error"]) && $_GET["error"] === "30"): ?>
+    <div class="alert alert-error">Tu peux pas supprimer la Presentation .</div>
+<?php elseif(isset($_GET["succes"]) && $_GET["succes"] === "30"): ?>
 <!-- Message de succès -->
-<div class="alert alert-success">La présentation a bien été enregistrée.</div>
+    <div class="alert alert-success">La présentation a été Bien Supprime.</div>
+<?php endif; ?>
+
+<?php if(isset($_GET["succes"]) && $_GET["succes"] === "40"): ?>
+    <div class="alert alert-success">La présentation a été Bien Modifier.</div>
+<?php endif; ?>
+<?php if(isset($_GET["info"]) && $_GET["info"] === "no_change"): ?>
+    <div class="alert alert-error">Aucune Presentation Modifer .</div>
+<?php endif; ?>
+
+<?php if(isset($_GET['succes']) && $_GET['succes'] === "12"): ?>
+    <div class="alert alert-success">La présentation a été Bien Ajoiter.</div>
+<?php elseif(isset($_GET['info']) && $_GET['info'] === "12"): ?>
+    <div class="alert alert-error">Aucune Presentation Ajouter .</div>
+<?php endif;?>
 
 <!-- Tableau des présentations -->
 <section class="card table-wrap">
@@ -46,34 +95,22 @@
             </tr>
         </thead>
         <tbody>
+            <?php foreach($presentations as $presentation): ?>
             <tr>
-                <td>15/12/2026</td>
-                <td>Salma Idrissi</td>
-                <td>Docker pour les débutants</td>
-                <td><span class="badge badge-green">17 / 20</span></td>
-                <td>Démo claire, très bonne gestion du temps.</td>
+                <td><?= htmlspecialchars($presentation["date_presentation"]) ?></td>
+                <td><?=htmlspecialchars($presentation["nom"])?></td>
+                <td><?= htmlspecialchars($presentation["titre"]) ?></td>
+                <td><span class="badge badge-green"><?= ($presentation["note"]) ?> / 20</span></td>
+                <td><?= ($presentation["feedback"]) ?></td>
                 <td class="actions">
-                    <a class="btn btn-light btn-sm" href="../presentations/edit.php?id=1">Noter</a>
-                    <form method="post" action="#">
-                        <input type="hidden" name="id" value="1">
+                    <a class="btn btn-light btn-sm" href="../presentations/edit.php?id=<?= $presentation["id"] ?>">Noter</a>
+                    <form method="post" action="index.php">
+                        <input type="hidden" name="id" value="<?= $presentation["id"] ?>">
                         <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
                     </form>
                 </td>
             </tr>
-            <tr>
-                <td>22/12/2026</td>
-                <td>Yassine Amrani</td>
-                <td>Les jointures SQL</td>
-                <td><span class="badge badge-amber">Pas encore notée</span></td>
-                <td class="empty">—</td>
-                <td class="actions">
-                    <a class="btn btn-light btn-sm" href="../presentations/edit.php?id=2">Noter</a>
-                    <form method="post" action="#">
-                        <input type="hidden" name="id" value="2">
-                        <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
-                    </form>
-                </td>
-            </tr>
+            <?php endforeach; ?>
         </tbody>
     </table>
 </section>
